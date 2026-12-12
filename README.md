@@ -1,0 +1,65 @@
+# Review Bench
+
+**How do you fairly compare automated code-review tools?** Review Bench replays historical pull requests to each tool, as if it were seeing them for the first time, and checks two things: would it have warned about the changes that later broke, and how often does it raise alarms on changes that were fine.
+
+It compares any kind of reviewer through one adapter interface: commercial products via API, an LLM with a prompt, or an engineer's own rules.
+
+## Key result
+
+A demo run on the public Django history (387 commits over 64 months; 58 later caused a severe regression, 97 a milder one, 232 were clean):
+
+| Tool | Lift over guessing | Caught, severity 4–5 | False alarm rate |
+| --- | --- | --- | --- |
+| Rules v2 (engineer's rules) | +19 pp | 72% | 42% |
+| Rules v1 (engineer's rules, baseline) | +15 pp | 48% | 18% |
+| Ruff (static analysis) | +10 pp | 16% | 3% |
+| Mock vendor via API | +7 pp | 24% | 15% |
+| Bandit (security scanner) | +2 pp | 3% | 1% |
+| Flag everything (reference) | 0 pp | 100% | 100% |
+
+**No tool is reliable enough to block merges on its own.** The best one catches 72% of severe regressions but also flags 42% of clean changes. Rules v2 against v1 is a different trade-off, not an improvement: the lift difference is within noise.
+
+## How it works
+
+```mermaid
+flowchart LR
+    B[Dataset builder] --> C[(Review cases)]
+    B --> L[(Hidden labels)]
+    C --> R[Runner + adapters] --> F[Findings]
+    F --> S[Scorer]
+    L -. never seen by tools .-> S
+    S --> O[Quick result / Decision report]
+```
+
+- **Ground truth from history.** Django fix commits say "Regression in `<hash>`", so the commit that caused a problem is labelled by the project itself.
+- **No leakage from the future.** Review cases and hidden labels are separate files; a tool sees only the diff and the code at the base commit.
+- **Maturation window.** Recent commits are left out (180 days in the demo) because they have not had time to fail yet.
+- **Holdout.** Part of the cases is kept aside and shown only as a summary, so a prompt cannot be tuned to the test.
+- **Uncertainty.** Every metric comes with a bootstrap confidence interval.
+- **Cache per tool version.** Re-running an unchanged tool costs nothing.
+
+## Repository
+
+| Path | Contents |
+| --- | --- |
+| `docs/design.md` | Full design: users, assumptions, C4 diagrams, metrics, modes, cost, risks |
+| `docs/domain-model.md` | DDD view: bounded contexts, context map, aggregates and invariants |
+| `src/` | Python MVP: dataset builder, adapters (ruff, bandit, rules v1/v2, mock vendor API, LLM reviewer, GitHub app), scorer. *Being added.* |
+
+## Limitations
+
+These are known and matter more than any missing feature:
+
+- **Labels are not validated.** Severity is inferred from fix wording; "clean" only means no later fix names the change. A hand check of 50–100 cases is the first next step.
+- **The LLM reviewer and the GitHub app adapters were never run.** The first needs an API key; the second needs a sandbox replay that is not built yet.
+- **Data contamination.** Public Django code and its fixes are likely in LLM training data. A fair LLM evaluation needs a private repository or changes newer than the model's training date.
+- **One alarm threshold for all tools**, though each tool calibrates severity differently. Comparing at a fixed false alarm rate is fairer.
+- **Commits stand in for PRs**; tools see the commit message, not the ticket or discussion.
+- **Stand-ins are not independent.** The engineer's rules were written by the same author as the system, and the mock vendor reuses Ruff.
+- **The holdout is a random 20%.** A time split (tune on older changes, test on the newest) would be more realistic.
+
+The full list with next steps is in [docs/design.md](docs/design.md#limitations-and-next-iteration).
+
+## License
+
+MIT
