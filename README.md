@@ -44,7 +44,21 @@ flowchart LR
 | --- | --- |
 | `docs/design.md` | Full design: users, assumptions, C4 diagrams, metrics, modes, cost, risks |
 | `docs/domain-model.md` | DDD view: bounded contexts, context map, aggregates and invariants |
-| `src/` | Python MVP: dataset builder, adapters (ruff, bandit, rules v1/v2, mock vendor API, LLM reviewer, GitHub app), scorer. *Being added.* |
+| `bench/` | Python MVP: dataset builder, runner with tool adapters (ruff, bandit, rules v1/v2, mock vendor API, LLM reviewer, GitHub app), scorer, report export |
+| `results/` | Output of the demo runs: fast and full mode, quick result for rules v2 |
+| `report/` | Decision report page and the data it reads |
+| `RUNNING.md` | How to build the dataset and run the tools |
+
+## Run it
+
+```bash
+pip install ruff bandit
+git clone --no-checkout https://github.com/django/django.git /tmp/django
+python -m bench build --repo /tmp/django
+python -m bench run --tools risk-rules-v1,risk-rules-v2 --baseline risk-rules-v1
+```
+
+Full instructions, including the manager mode and the report export, are in [RUNNING.md](RUNNING.md).
 
 ## Limitations
 
