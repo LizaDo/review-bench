@@ -1,0 +1,748 @@
+{
+  "meta": {
+    "source": "github.com/django/django",
+    "data_commit": "7711cceea646340e07fcee4cef8245f201b98211",
+    "data_date": "2026-05-28",
+    "period": [
+      "2021-01-01",
+      "2025-11-29"
+    ],
+    "maturation_days": 180,
+    "problem_cases": 158,
+    "clean_cases": 237,
+    "clean_pool": 2324,
+    "seed": 42
+  },
+  "mode": "full",
+  "counts": {
+    "cases": 395,
+    "problem": 158,
+    "severe": 58,
+    "clean": 237,
+    "holdout": 92
+  },
+  "skipped": {
+    "llm-reviewer": "ANTHROPIC_API_KEY is not set"
+  },
+  "tools": {
+    "ruff-linter": {
+      "metrics": {
+        "lift": 0.09761727475800447,
+        "weighted_detection": 0.13137254901960785,
+        "detect_severe": 0.15517241379310345,
+        "detect_other": 0.11,
+        "false_alarm": 0.03375527426160337,
+        "noise_clean": 0.03375527426160337,
+        "verified_catch": 0.10126582278481013,
+        "cost_per_1000": 0.0,
+        "seconds_per_case": 0.007948101265822785
+      },
+      "ci": {
+        "lift": [
+          0.03922302948593114,
+          0.1572915886450453
+        ],
+        "weighted_detection": [
+          0.07722772277227723,
+          0.18786692759295498
+        ],
+        "detect_severe": [
+          0.06557377049180328,
+          0.2545454545454545
+        ],
+        "detect_other": [
+          0.05263157894736842,
+          0.17475728155339806
+        ],
+        "false_alarm": [
+          0.012658227848101266,
+          0.05907172995780591
+        ],
+        "noise_clean": [
+          0.012658227848101266,
+          0.05907172995780591
+        ],
+        "verified_catch": [
+          0.056962025316455694,
+          0.1518987341772152
+        ],
+        "cost_per_1000": [
+          0.0,
+          0.0
+        ],
+        "seconds_per_case": [
+          0.007396455696202532,
+          0.008871898734177215
+        ]
+      },
+      "holdout": {
+        "holdout": {
+          "lift": 0.08620689655172414,
+          "weighted_detection": 0.1206896551724138,
+          "detect_severe": 0.125,
+          "detect_other": 0.1111111111111111,
+          "false_alarm": 0.034482758620689655,
+          "noise_clean": 0.034482758620689655,
+          "verified_catch": 0.11764705882352941,
+          "cost_per_1000": 0.0,
+          "seconds_per_case": 0.007592391304347826
+        },
+        "seen": {
+          "lift": 0.10099821342483623,
+          "weighted_detection": 0.13451776649746192,
+          "detect_severe": 0.16666666666666666,
+          "detect_other": 0.10975609756097561,
+          "false_alarm": 0.0335195530726257,
+          "noise_clean": 0.0335195530726257,
+          "verified_catch": 0.0967741935483871,
+          "cost_per_1000": 0.0,
+          "seconds_per_case": 0.008056105610561056
+        }
+      },
+      "vs_baseline": {
+        "lift": {
+          "delta": -0.08078927773641101,
+          "ci": [
+            -0.18793298488113816,
+            0.024661719773024893
+          ],
+          "significant": false
+        },
+        "weighted_detection": {
+          "delta": -0.18627450980392155,
+          "ci": [
+            -0.2826086956521739,
+            -0.09320388349514563
+          ],
+          "significant": true
+        },
+        "detect_severe": {
+          "delta": -0.31034482758620685,
+          "ci": [
+            -0.47272727272727266,
+            -0.14583333333333331
+          ],
+          "significant": true
+        },
+        "detect_other": {
+          "delta": -0.06999999999999999,
+          "ci": [
+            -0.17307692307692307,
+            0.030000000000000013
+          ],
+          "significant": false
+        },
+        "false_alarm": {
+          "delta": -0.10548523206751054,
+          "ci": [
+            -0.15611814345991562,
+            -0.05907172995780591
+          ],
+          "significant": true
+        },
+        "noise_clean": {
+          "delta": -0.3628691983122363,
+          "ci": [
+            -0.4472573839662447,
+            -0.28270042194092826
+          ],
+          "significant": true
+        },
+        "verified_catch": {
+          "delta": -0.04430379746835443,
+          "ci": [
+            -0.12025316455696203,
+            0.025316455696202528
+          ],
+          "significant": false
+        },
+        "cost_per_1000": {
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "significant": false
+        },
+        "seconds_per_case": {
+          "delta": 0.00793139240506329,
+          "ci": [
+            0.0073812658227848105,
+            0.008854683544303797
+          ],
+          "significant": true
+        }
+      }
+    },
+    "bandit-security": {
+      "metrics": {
+        "lift": 0.01871432117150658,
+        "weighted_detection": 0.03137254901960784,
+        "detect_severe": 0.034482758620689655,
+        "detect_other": 0.03,
+        "false_alarm": 0.012658227848101266,
+        "noise_clean": 0.04219409282700422,
+        "verified_catch": 0.012658227848101266,
+        "cost_per_1000": 0.0,
+        "seconds_per_case": 0.16915468354430382
+      },
+      "ci": {
+        "lift": [
+          -0.011063683642429593,
+          0.05275505044225046
+        ],
+        "weighted_detection": [
+          0.006172839506172839,
+          0.06387225548902195
+        ],
+        "detect_severe": [
+          0.0,
+          0.08771929824561403
+        ],
+        "detect_other": [
+          0.0,
+          0.06930693069306931
+        ],
+        "false_alarm": [
+          0.0,
+          0.029535864978902954
+        ],
+        "noise_clean": [
+          0.004219409282700422,
+          0.0970464135021097
+        ],
+        "verified_catch": [
+          0.0,
+          0.03164556962025317
+        ],
+        "cost_per_1000": [
+          0.0,
+          0.0
+        ],
+        "seconds_per_case": [
+          0.16187949367088608,
+          0.17645569620253165
+        ]
+      },
+      "holdout": {
+        "holdout": {
+          "lift": 0.017241379310344827,
+          "weighted_detection": 0.034482758620689655,
+          "detect_severe": 0.0625,
+          "detect_other": 0.0,
+          "false_alarm": 0.017241379310344827,
+          "noise_clean": 0.017241379310344827,
+          "verified_catch": 0.029411764705882353,
+          "cost_per_1000": 0.0,
+          "seconds_per_case": 0.1674054347826087
+        },
+        "seen": {
+          "lift": 0.019283668434336272,
+          "weighted_detection": 0.030456852791878174,
+          "detect_severe": 0.023809523809523808,
+          "detect_other": 0.036585365853658534,
+          "false_alarm": 0.0111731843575419,
+          "noise_clean": 0.05027932960893855,
+          "verified_catch": 0.008064516129032258,
+          "cost_per_1000": 0.0,
+          "seconds_per_case": 0.16968580858085808
+        }
+      },
+      "vs_baseline": {
+        "lift": {
+          "delta": -0.15969223132290888,
+          "ci": [
+            -0.24892056859612469,
+            -0.07103088407859587
+          ],
+          "significant": true
+        },
+        "weighted_detection": {
+          "delta": -0.28627450980392155,
+          "ci": [
+            -0.36293436293436293,
+            -0.20930232558139536
+          ],
+          "significant": true
+        },
+        "detect_severe": {
+          "delta": -0.43103448275862066,
+          "ci": [
+            -0.5652173913043479,
+            -0.29166666666666663
+          ],
+          "significant": true
+        },
+        "detect_other": {
+          "delta": -0.15,
+          "ci": [
+            -0.22608695652173913,
+            -0.07692307692307693
+          ],
+          "significant": true
+        },
+        "false_alarm": {
+          "delta": -0.12658227848101264,
+          "ci": [
+            -0.1729957805907173,
+            -0.08016877637130802
+          ],
+          "significant": true
+        },
+        "noise_clean": {
+          "delta": -0.35443037974683544,
+          "ci": [
+            -0.45147679324894513,
+            -0.25316455696202533
+          ],
+          "significant": true
+        },
+        "verified_catch": {
+          "delta": -0.13291139240506328,
+          "ci": [
+            -0.189873417721519,
+            -0.08227848101265822
+          ],
+          "significant": true
+        },
+        "cost_per_1000": {
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "significant": false
+        },
+        "seconds_per_case": {
+          "delta": 0.16913797468354433,
+          "ci": [
+            0.1618645569620253,
+            0.1764387341772152
+          ],
+          "significant": true
+        }
+      }
+    },
+    "risk-rules-v1": {
+      "metrics": {
+        "lift": 0.17840655249441548,
+        "weighted_detection": 0.3176470588235294,
+        "detect_severe": 0.46551724137931033,
+        "detect_other": 0.18,
+        "false_alarm": 0.13924050632911392,
+        "noise_clean": 0.39662447257383965,
+        "verified_catch": 0.14556962025316456,
+        "cost_per_1000": 0.0,
+        "seconds_per_case": 1.670886075949367e-05
+      },
+      "ci": {
+        "lift": [
+          0.09153636137999505,
+          0.26527024311834435
+        ],
+        "weighted_detection": [
+          0.24260355029585798,
+          0.392578125
+        ],
+        "detect_severe": [
+          0.3333333333333333,
+          0.5964912280701754
+        ],
+        "detect_other": [
+          0.10679611650485436,
+          0.26
+        ],
+        "false_alarm": [
+          0.0970464135021097,
+          0.18143459915611815
+        ],
+        "noise_clean": [
+          0.31645569620253167,
+          0.4810126582278481
+        ],
+        "verified_catch": [
+          0.0949367088607595,
+          0.20253164556962025
+        ],
+        "cost_per_1000": [
+          0.0,
+          0.0
+        ],
+        "seconds_per_case": [
+          1.2658227848101267e-05,
+          2.10126582278481e-05
+        ]
+      },
+      "holdout": {
+        "holdout": {
+          "lift": 0.21551724137931033,
+          "weighted_detection": 0.33620689655172414,
+          "detect_severe": 0.375,
+          "detect_other": 0.2777777777777778,
+          "false_alarm": 0.1206896551724138,
+          "noise_clean": 0.41379310344827586,
+          "verified_catch": 0.17647058823529413,
+          "cost_per_1000": 0.0,
+          "seconds_per_case": 1.3043478260869566e-05
+        },
+        "seen": {
+          "lift": 0.16693134446870656,
+          "weighted_detection": 0.31218274111675126,
+          "detect_severe": 0.5,
+          "detect_other": 0.15853658536585366,
+          "false_alarm": 0.1452513966480447,
+          "noise_clean": 0.39106145251396646,
+          "verified_catch": 0.13709677419354838,
+          "cost_per_1000": 0.0,
+          "seconds_per_case": 1.7821782178217823e-05
+        }
+      },
+      "vs_baseline": {}
+    },
+    "risk-rules-v2": {
+      "metrics": {
+        "lift": 0.2027798461156614,
+        "weighted_detection": 0.6078431372549019,
+        "detect_severe": 0.7068965517241379,
+        "detect_other": 0.51,
+        "false_alarm": 0.4050632911392405,
+        "noise_clean": 0.7257383966244726,
+        "verified_catch": 0.2468354430379747,
+        "cost_per_1000": 0.0,
+        "seconds_per_case": 1.6962025316455696e-05
+      },
+      "ci": {
+        "lift": [
+          0.10129192222367217,
+          0.3005166284594173
+        ],
+        "weighted_detection": [
+          0.5304518664047151,
+          0.685546875
+        ],
+        "detect_severe": [
+          0.5849056603773585,
+          0.8181818181818182
+        ],
+        "detect_other": [
+          0.41304347826086957,
+          0.61
+        ],
+        "false_alarm": [
+          0.3459915611814346,
+          0.4641350210970464
+        ],
+        "noise_clean": [
+          0.6118143459915611,
+          0.8481012658227848
+        ],
+        "verified_catch": [
+          0.18354430379746836,
+          0.31645569620253167
+        ],
+        "cost_per_1000": [
+          0.0,
+          0.0
+        ],
+        "seconds_per_case": [
+          1.2658227848101267e-05,
+          2.1518987341772153e-05
+        ]
+      },
+      "holdout": {
+        "holdout": {
+          "lift": 0.23275862068965514,
+          "weighted_detection": 0.6293103448275862,
+          "detect_severe": 0.5,
+          "detect_other": 0.7777777777777778,
+          "false_alarm": 0.39655172413793105,
+          "noise_clean": 0.7586206896551724,
+          "verified_catch": 0.29411764705882354,
+          "cost_per_1000": 0.0,
+          "seconds_per_case": 1.630434782608696e-05
+        },
+        "seen": {
+          "lift": 0.19370161358931454,
+          "weighted_detection": 0.6015228426395939,
+          "detect_severe": 0.7857142857142857,
+          "detect_other": 0.45121951219512196,
+          "false_alarm": 0.40782122905027934,
+          "noise_clean": 0.7150837988826816,
+          "verified_catch": 0.23387096774193547,
+          "cost_per_1000": 0.0,
+          "seconds_per_case": 1.716171617161716e-05
+        }
+      },
+      "vs_baseline": {
+        "lift": {
+          "delta": 0.024373293621245934,
+          "ci": [
+            -0.06110110516391437,
+            0.11361415051610282
+          ],
+          "significant": false
+        },
+        "weighted_detection": {
+          "delta": 0.2901960784313725,
+          "ci": [
+            0.222007722007722,
+            0.36149312377210213
+          ],
+          "significant": true
+        },
+        "detect_severe": {
+          "delta": 0.24137931034482757,
+          "ci": [
+            0.13793103448275856,
+            0.35593220338983056
+          ],
+          "significant": true
+        },
+        "detect_other": {
+          "delta": 0.33,
+          "ci": [
+            0.24271844660194175,
+            0.42857142857142855
+          ],
+          "significant": true
+        },
+        "false_alarm": {
+          "delta": 0.26582278481012656,
+          "ci": [
+            0.2109704641350211,
+            0.32489451476793246
+          ],
+          "significant": true
+        },
+        "noise_clean": {
+          "delta": 0.32911392405063294,
+          "ci": [
+            0.26160337552742613,
+            0.40084388185654013
+          ],
+          "significant": true
+        },
+        "verified_catch": {
+          "delta": 0.10126582278481014,
+          "ci": [
+            0.050632911392405056,
+            0.16455696202531644
+          ],
+          "significant": true
+        },
+        "cost_per_1000": {
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "significant": false
+        },
+        "seconds_per_case": {
+          "delta": 2.531645569620263e-07,
+          "ci": [
+            -2.0253164556962e-06,
+            2.5316455696202526e-06
+          ],
+          "significant": false
+        }
+      }
+    },
+    "flag-everything": {
+      "metrics": {
+        "lift": 0.0,
+        "weighted_detection": 1.0,
+        "detect_severe": 1.0,
+        "detect_other": 1.0,
+        "false_alarm": 1.0,
+        "noise_clean": 1.0,
+        "verified_catch": 0.0,
+        "cost_per_1000": 0.0,
+        "seconds_per_case": 0.0
+      },
+      "ci": {
+        "lift": [
+          0.0,
+          0.0
+        ],
+        "weighted_detection": [
+          1.0,
+          1.0
+        ],
+        "detect_severe": [
+          1.0,
+          1.0
+        ],
+        "detect_other": [
+          1.0,
+          1.0
+        ],
+        "false_alarm": [
+          1.0,
+          1.0
+        ],
+        "noise_clean": [
+          1.0,
+          1.0
+        ],
+        "verified_catch": [
+          0.0,
+          0.0
+        ],
+        "cost_per_1000": [
+          0.0,
+          0.0
+        ],
+        "seconds_per_case": [
+          0.0,
+          0.0
+        ]
+      },
+      "holdout": {
+        "holdout": {
+          "lift": 0.0,
+          "weighted_detection": 1.0,
+          "detect_severe": 1.0,
+          "detect_other": 1.0,
+          "false_alarm": 1.0,
+          "noise_clean": 1.0,
+          "verified_catch": 0.0,
+          "cost_per_1000": 0.0,
+          "seconds_per_case": 0.0
+        },
+        "seen": {
+          "lift": 0.0,
+          "weighted_detection": 1.0,
+          "detect_severe": 1.0,
+          "detect_other": 1.0,
+          "false_alarm": 1.0,
+          "noise_clean": 1.0,
+          "verified_catch": 0.0,
+          "cost_per_1000": 0.0,
+          "seconds_per_case": 0.0
+        }
+      },
+      "vs_baseline": {
+        "lift": {
+          "delta": -0.17840655249441548,
+          "ci": [
+            -0.2657236988778518,
+            -0.09253432843101389
+          ],
+          "significant": true
+        },
+        "weighted_detection": {
+          "delta": 0.6823529411764706,
+          "ci": [
+            0.6070686070686071,
+            0.7572815533980582
+          ],
+          "significant": true
+        },
+        "detect_severe": {
+          "delta": 0.5344827586206897,
+          "ci": [
+            0.4032258064516129,
+            0.6666666666666667
+          ],
+          "significant": true
+        },
+        "detect_other": {
+          "delta": 0.8200000000000001,
+          "ci": [
+            0.74,
+            0.8924731182795699
+          ],
+          "significant": true
+        },
+        "false_alarm": {
+          "delta": 0.8607594936708861,
+          "ci": [
+            0.8185654008438819,
+            0.9029535864978903
+          ],
+          "significant": true
+        },
+        "noise_clean": {
+          "delta": 0.6033755274261603,
+          "ci": [
+            0.5189873417721519,
+            0.6835443037974683
+          ],
+          "significant": true
+        },
+        "verified_catch": {
+          "delta": -0.14556962025316456,
+          "ci": [
+            -0.20253164556962025,
+            -0.0949367088607595
+          ],
+          "significant": true
+        },
+        "cost_per_1000": {
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "significant": false
+        },
+        "seconds_per_case": {
+          "delta": -1.670886075949367e-05,
+          "ci": [
+            -2.10126582278481e-05,
+            -1.2658227848101267e-05
+          ],
+          "significant": true
+        }
+      }
+    }
+  },
+  "labels": {
+    "lift": [
+      "Lift over guessing",
+      "pct",
+      "weighted detection minus false alarm rate"
+    ],
+    "weighted_detection": [
+      "Weighted detection",
+      "pct",
+      "share of incident damage caught"
+    ],
+    "detect_severe": [
+      "Caught, severity 4-5",
+      "pct",
+      "crashes, data loss, security"
+    ],
+    "detect_other": [
+      "Caught, severity 1-3",
+      "pct",
+      "wrong behaviour, UI"
+    ],
+    "false_alarm": [
+      "False alarm rate",
+      "pct",
+      "clean PRs that got an alarm"
+    ],
+    "noise_clean": [
+      "Comments per clean PR",
+      "num",
+      "time spent on noise"
+    ],
+    "verified_catch": [
+      "Verified catch",
+      "pct",
+      "alarm in a file the fix later touched"
+    ],
+    "cost_per_1000": [
+      "Cost per 1000 PRs",
+      "usd",
+      "API spend"
+    ],
+    "seconds_per_case": [
+      "Seconds per PR",
+      "num",
+      "run time"
+    ]
+  }
+}

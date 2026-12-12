@@ -1,0 +1,143 @@
+{
+ "rows": [
+  {
+   "tool": "ruff-linter",
+   "kind": "Static analysis (stands in for a commercial product)",
+   "lift": 0.09761727475800447,
+   "lift_lo": 0.03922302948593114,
+   "lift_hi": 0.1572915886450453,
+   "detection": 0.13137254901960785,
+   "detection_lo": 0.07722772277227723,
+   "detection_hi": 0.18786692759295498,
+   "severe": 0.15517241379310345,
+   "other": 0.11,
+   "false_alarm": 0.03375527426160337,
+   "false_alarm_lo": 0.012658227848101266,
+   "false_alarm_hi": 0.05907172995780591,
+   "noise": 0.03375527426160337,
+   "verified": 0.10126582278481013,
+   "cost_per_1000": 0.0,
+   "holdout_lift": 0.08620689655172414,
+   "seen_lift": 0.10099821342483623,
+   "lift_vs_v1": -0.08078927773641101,
+   "lift_vs_v1_lo": -0.18793298488113816,
+   "lift_vs_v1_hi": 0.024661719773024893
+  },
+  {
+   "tool": "bandit-security",
+   "kind": "Security scanner (stands in for a commercial product)",
+   "lift": 0.01871432117150658,
+   "lift_lo": -0.011063683642429593,
+   "lift_hi": 0.05275505044225046,
+   "detection": 0.03137254901960784,
+   "detection_lo": 0.006172839506172839,
+   "detection_hi": 0.06387225548902195,
+   "severe": 0.034482758620689655,
+   "other": 0.03,
+   "false_alarm": 0.012658227848101266,
+   "false_alarm_lo": 0.0,
+   "false_alarm_hi": 0.029535864978902954,
+   "noise": 0.04219409282700422,
+   "verified": 0.012658227848101266,
+   "cost_per_1000": 0.0,
+   "holdout_lift": 0.017241379310344827,
+   "seen_lift": 0.019283668434336272,
+   "lift_vs_v1": -0.15969223132290888,
+   "lift_vs_v1_lo": -0.24892056859612469,
+   "lift_vs_v1_hi": -0.07103088407859587
+  },
+  {
+   "tool": "risk-rules-v1",
+   "kind": "Engineer's own rules, version 1",
+   "lift": 0.17840655249441548,
+   "lift_lo": 0.09153636137999505,
+   "lift_hi": 0.26527024311834435,
+   "detection": 0.3176470588235294,
+   "detection_lo": 0.24260355029585798,
+   "detection_hi": 0.392578125,
+   "severe": 0.46551724137931033,
+   "other": 0.18,
+   "false_alarm": 0.13924050632911392,
+   "false_alarm_lo": 0.0970464135021097,
+   "false_alarm_hi": 0.18143459915611815,
+   "noise": 0.39662447257383965,
+   "verified": 0.14556962025316456,
+   "cost_per_1000": 0.0,
+   "holdout_lift": 0.21551724137931033,
+   "seen_lift": 0.16693134446870656,
+   "lift_vs_v1": null,
+   "lift_vs_v1_lo": null,
+   "lift_vs_v1_hi": null
+  },
+  {
+   "tool": "risk-rules-v2",
+   "kind": "Engineer's own rules, version 2",
+   "lift": 0.2027798461156614,
+   "lift_lo": 0.10129192222367217,
+   "lift_hi": 0.3005166284594173,
+   "detection": 0.6078431372549019,
+   "detection_lo": 0.5304518664047151,
+   "detection_hi": 0.685546875,
+   "severe": 0.7068965517241379,
+   "other": 0.51,
+   "false_alarm": 0.4050632911392405,
+   "false_alarm_lo": 0.3459915611814346,
+   "false_alarm_hi": 0.4641350210970464,
+   "noise": 0.7257383966244726,
+   "verified": 0.2468354430379747,
+   "cost_per_1000": 0.0,
+   "holdout_lift": 0.23275862068965514,
+   "seen_lift": 0.19370161358931454,
+   "lift_vs_v1": 0.024373293621245934,
+   "lift_vs_v1_lo": -0.06110110516391437,
+   "lift_vs_v1_hi": 0.11361415051610282
+  },
+  {
+   "tool": "flag-everything",
+   "kind": "Reference: alarms on every PR",
+   "lift": 0.0,
+   "lift_lo": 0.0,
+   "lift_hi": 0.0,
+   "detection": 1.0,
+   "detection_lo": 1.0,
+   "detection_hi": 1.0,
+   "severe": 1.0,
+   "other": 1.0,
+   "false_alarm": 1.0,
+   "false_alarm_lo": 1.0,
+   "false_alarm_hi": 1.0,
+   "noise": 1.0,
+   "verified": 0.0,
+   "cost_per_1000": 0.0,
+   "holdout_lift": 0.0,
+   "seen_lift": 0.0,
+   "lift_vs_v1": -0.17840655249441548,
+   "lift_vs_v1_lo": -0.2657236988778518,
+   "lift_vs_v1_hi": -0.09253432843101389
+  }
+ ],
+ "meta": [
+  {
+   "label": "Repository",
+   "value": "github.com/django/django"
+  },
+  {
+   "label": "Data commit",
+   "value": "7711cceea646340e07fcee4cef8245f201b98211"
+  },
+  {
+   "label": "Period",
+   "value": "2021-01-01 to 2025-11-29"
+  },
+  {
+   "label": "Intervals",
+   "value": "95% stratified bootstrap, 2000 resamples"
+  },
+  {
+   "label": "export_report.py",
+   "value": "\"\"\"Turns results/full.json into the data files behind the decision report page.\n\n  python -m bench.export_report   ->  report/tools.json, report/cases.json\n\"\"\"\n\nfrom __future__ import annotations\n\nimport json\nfrom pathlib import Path\n\nROOT = Path(__file__).resolve().parent.parent\nKIND = {\n    \"ruff-linter\": \"Static analysis (stands in for a commercial product)\",\n    \"bandit-security\": \"Security scanner (stands in for a commercial product)\",\n    \"risk-rules-v1\": \"Engineer's own rules, version 1\",\n    \"risk-rules-v2\": \"Engineer's own rules, version 2\",\n    \"flag-everything\": \"Reference: alarms on every PR\",\n}\n\n\ndef main() -> None:\n    full = json.loads((ROOT / \"results\" / \"full.json\").read_text())\n    code = Path(__file__).read_text()\n    rows = []\n    for tool, t in full[\"tools\"].items():\n        m, ci, h = t[\"metrics\"], t[\"ci\"], t.get(\"holdout\") or {}\n        vs = t.get(\"vs_baseline\", {}).get(\"lift\")\n        rows.append({\n            \"tool\": tool, \"kind\": KIND.get(tool, tool),\n            \"lift\": m[\"lift\"], \"lift_lo\": ci[\"lift\"][0], \"lift_hi\": ci[\"lift\"][1],\n            \"detection\": m[\"weighted_detection\"],\n            \"detection_lo\": ci[\"weighted_detection\"][0], \"detection_hi\": ci[\"weighted_detection\"][1],\n            \"severe\": m[\"detect_severe\"], \"other\": m[\"detect_other\"],\n            \"false_alarm\": m[\"false_alarm\"],\n            \"false_alarm_lo\": ci[\"false_alarm\"][0], \"false_alarm_hi\": ci[\"false_alarm\"][1],\n            \"noise\": m[\"noise_clean\"], \"verified\": m[\"verified_catch\"],\n            \"cost_per_1000\": m[\"cost_per_1000\"],\n            \"holdout_lift\": h[\"holdout\"][\"lift\"] if h else None,\n            \"seen_lift\": h[\"seen\"][\"lift\"] if h else None,\n            \"lift_vs_v1\": vs[\"delta\"] if vs else None,\n            \"lift_vs_v1_lo\": vs[\"ci\"][0] if vs else None,\n            \"lift_vs_v1_hi\": vs[\"ci\"][1] if vs else None,\n        })\n    meta_common = [\n        {\"label\": \"Repository\", \"value\": full[\"meta\"][\"source\"]},\n        {\"label\": \"Data commit\", \"value\": full[\"meta\"][\"data_commit\"]},\n        {\"label\": \"Period\", \"value\": \" to \".join(full[\"meta\"][\"period\"])},\n        {\"label\": \"Intervals\", \"value\": \"95% stratified bootstrap, 2000 resamples\"},\n        {\"label\": \"export_report.py\", \"value\": code, \"type\": \"code\", \"lang\": \"python\"},\n    ]\n    out = ROOT / \"report\"\n    out.mkdir(exist_ok=True)\n    (out / \"tools.json\").write_text(json.dumps({\"rows\": rows, \"meta\": meta_common}, indent=1))\n    c = full[\"counts\"]\n    cases = [\n        {\"group\": \"Severity 4-5 incident\", \"key\": \"severe\", \"count\": c[\"severe\"]},\n        {\"group\": \"Severity 1-3 incident\", \"key\": \"other\", \"count\": c[\"problem\"] - c[\"severe\"]},\n        {\"group\": \"Clean PR\", \"key\": \"clean\", \"count\": c[\"clean\"]},\n        {\"group\": \"Holdout (inside the above)\", \"key\": \"holdout\", \"count\": c[\"holdout\"]},\n    ]\n    (out / \"cases.json\").write_text(json.dumps({\"rows\": cases, \"meta\": meta_common}, indent=1))\n    print(f\"wrote {len(rows)} tools, {c['cases']} cases\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "type": "code",
+   "lang": "python"
+  }
+ ]
+}

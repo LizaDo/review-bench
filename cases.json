@@ -1,0 +1,48 @@
+{
+ "rows": [
+  {
+   "group": "Severity 4-5 incident",
+   "key": "severe",
+   "count": 58
+  },
+  {
+   "group": "Severity 1-3 incident",
+   "key": "other",
+   "count": 100
+  },
+  {
+   "group": "Clean PR",
+   "key": "clean",
+   "count": 237
+  },
+  {
+   "group": "Holdout (inside the above)",
+   "key": "holdout",
+   "count": 92
+  }
+ ],
+ "meta": [
+  {
+   "label": "Repository",
+   "value": "github.com/django/django"
+  },
+  {
+   "label": "Data commit",
+   "value": "7711cceea646340e07fcee4cef8245f201b98211"
+  },
+  {
+   "label": "Period",
+   "value": "2021-01-01 to 2025-11-29"
+  },
+  {
+   "label": "Intervals",
+   "value": "95% stratified bootstrap, 2000 resamples"
+  },
+  {
+   "label": "export_report.py",
+   "value": "\"\"\"Turns results/full.json into the data files behind the decision report page.\n\n  python -m bench.export_report   ->  report/tools.json, report/cases.json\n\"\"\"\n\nfrom __future__ import annotations\n\nimport json\nfrom pathlib import Path\n\nROOT = Path(__file__).resolve().parent.parent\nKIND = {\n    \"ruff-linter\": \"Static analysis (stands in for a commercial product)\",\n    \"bandit-security\": \"Security scanner (stands in for a commercial product)\",\n    \"risk-rules-v1\": \"Engineer's own rules, version 1\",\n    \"risk-rules-v2\": \"Engineer's own rules, version 2\",\n    \"flag-everything\": \"Reference: alarms on every PR\",\n}\n\n\ndef main() -> None:\n    full = json.loads((ROOT / \"results\" / \"full.json\").read_text())\n    code = Path(__file__).read_text()\n    rows = []\n    for tool, t in full[\"tools\"].items():\n        m, ci, h = t[\"metrics\"], t[\"ci\"], t.get(\"holdout\") or {}\n        vs = t.get(\"vs_baseline\", {}).get(\"lift\")\n        rows.append({\n            \"tool\": tool, \"kind\": KIND.get(tool, tool),\n            \"lift\": m[\"lift\"], \"lift_lo\": ci[\"lift\"][0], \"lift_hi\": ci[\"lift\"][1],\n            \"detection\": m[\"weighted_detection\"],\n            \"detection_lo\": ci[\"weighted_detection\"][0], \"detection_hi\": ci[\"weighted_detection\"][1],\n            \"severe\": m[\"detect_severe\"], \"other\": m[\"detect_other\"],\n            \"false_alarm\": m[\"false_alarm\"],\n            \"false_alarm_lo\": ci[\"false_alarm\"][0], \"false_alarm_hi\": ci[\"false_alarm\"][1],\n            \"noise\": m[\"noise_clean\"], \"verified\": m[\"verified_catch\"],\n            \"cost_per_1000\": m[\"cost_per_1000\"],\n            \"holdout_lift\": h[\"holdout\"][\"lift\"] if h else None,\n            \"seen_lift\": h[\"seen\"][\"lift\"] if h else None,\n            \"lift_vs_v1\": vs[\"delta\"] if vs else None,\n            \"lift_vs_v1_lo\": vs[\"ci\"][0] if vs else None,\n            \"lift_vs_v1_hi\": vs[\"ci\"][1] if vs else None,\n        })\n    meta_common = [\n        {\"label\": \"Repository\", \"value\": full[\"meta\"][\"source\"]},\n        {\"label\": \"Data commit\", \"value\": full[\"meta\"][\"data_commit\"]},\n        {\"label\": \"Period\", \"value\": \" to \".join(full[\"meta\"][\"period\"])},\n        {\"label\": \"Intervals\", \"value\": \"95% stratified bootstrap, 2000 resamples\"},\n        {\"label\": \"export_report.py\", \"value\": code, \"type\": \"code\", \"lang\": \"python\"},\n    ]\n    out = ROOT / \"report\"\n    out.mkdir(exist_ok=True)\n    (out / \"tools.json\").write_text(json.dumps({\"rows\": rows, \"meta\": meta_common}, indent=1))\n    c = full[\"counts\"]\n    cases = [\n        {\"group\": \"Severity 4-5 incident\", \"key\": \"severe\", \"count\": c[\"severe\"]},\n        {\"group\": \"Severity 1-3 incident\", \"key\": \"other\", \"count\": c[\"problem\"] - c[\"severe\"]},\n        {\"group\": \"Clean PR\", \"key\": \"clean\", \"count\": c[\"clean\"]},\n        {\"group\": \"Holdout (inside the above)\", \"key\": \"holdout\", \"count\": c[\"holdout\"]},\n    ]\n    (out / \"cases.json\").write_text(json.dumps({\"rows\": cases, \"meta\": meta_common}, indent=1))\n    print(f\"wrote {len(rows)} tools, {c['cases']} cases\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "type": "code",
+   "lang": "python"
+  }
+ ]
+}

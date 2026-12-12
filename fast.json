@@ -1,0 +1,253 @@
+{
+  "meta": {
+    "source": "github.com/django/django",
+    "data_commit": "7711cceea646340e07fcee4cef8245f201b98211",
+    "data_date": "2026-05-28",
+    "period": [
+      "2021-01-01",
+      "2025-11-29"
+    ],
+    "maturation_days": 180,
+    "problem_cases": 158,
+    "clean_cases": 237,
+    "clean_pool": 2324,
+    "seed": 42
+  },
+  "mode": "fast",
+  "counts": {
+    "cases": 164,
+    "problem": 82,
+    "severe": 42,
+    "clean": 82,
+    "holdout": 0
+  },
+  "skipped": {},
+  "tools": {
+    "risk-rules-v1": {
+      "metrics": {
+        "lift": 0.22428608627723287,
+        "weighted_detection": 0.39501779359430605,
+        "detect_severe": 0.5,
+        "detect_other": 0.225,
+        "false_alarm": 0.17073170731707318,
+        "noise_clean": 0.3780487804878049,
+        "verified_catch": 0.1951219512195122,
+        "cost_per_1000": 0.0,
+        "seconds_per_case": 1.5853658536585366e-05
+      },
+      "ci": {
+        "lift": [
+          0.08803217064428709,
+          0.35701973627510125
+        ],
+        "weighted_detection": [
+          0.2872340425531915,
+          0.5
+        ],
+        "detect_severe": [
+          0.3488372093023256,
+          0.6444444444444445
+        ],
+        "detect_other": [
+          0.10256410256410256,
+          0.36585365853658536
+        ],
+        "false_alarm": [
+          0.0975609756097561,
+          0.25609756097560976
+        ],
+        "noise_clean": [
+          0.24390243902439024,
+          0.5121951219512195
+        ],
+        "verified_catch": [
+          0.12195121951219512,
+          0.2804878048780488
+        ],
+        "cost_per_1000": [
+          0.0,
+          0.0
+        ],
+        "seconds_per_case": [
+          9.146341463414634e-06,
+          2.25609756097561e-05
+        ]
+      },
+      "holdout": null,
+      "vs_baseline": {}
+    },
+    "risk-rules-v2": {
+      "metrics": {
+        "lift": 0.25796371842721993,
+        "weighted_detection": 0.6725978647686833,
+        "detect_severe": 0.7857142857142857,
+        "detect_other": 0.5,
+        "false_alarm": 0.4146341463414634,
+        "noise_clean": 0.6707317073170732,
+        "verified_catch": 0.2804878048780488,
+        "cost_per_1000": 0.0,
+        "seconds_per_case": 1.524390243902439e-05
+      },
+      "ci": {
+        "lift": [
+          0.10901831438243209,
+          0.40078986199114663
+        ],
+        "weighted_detection": [
+          0.5704225352112676,
+          0.7667844522968198
+        ],
+        "detect_severe": [
+          0.65625,
+          0.9
+        ],
+        "detect_other": [
+          0.3469387755102041,
+          0.6571428571428571
+        ],
+        "false_alarm": [
+          0.3048780487804878,
+          0.524390243902439
+        ],
+        "noise_clean": [
+          0.4878048780487805,
+          0.8658536585365854
+        ],
+        "verified_catch": [
+          0.18292682926829268,
+          0.3780487804878049
+        ],
+        "cost_per_1000": [
+          0.0,
+          0.0
+        ],
+        "seconds_per_case": [
+          8.536585365853658e-06,
+          2.25609756097561e-05
+        ]
+      },
+      "holdout": null,
+      "vs_baseline": {
+        "lift": {
+          "delta": 0.03367763214998706,
+          "ci": [
+            -0.11252378481231623,
+            0.16972637468310162
+          ],
+          "significant": false
+        },
+        "weighted_detection": {
+          "delta": 0.2775800711743773,
+          "ci": [
+            0.1830985915492957,
+            0.375438596491228
+          ],
+          "significant": true
+        },
+        "detect_severe": {
+          "delta": 0.2857142857142857,
+          "ci": [
+            0.16216216216216217,
+            0.42105263157894735
+          ],
+          "significant": true
+        },
+        "detect_other": {
+          "delta": 0.275,
+          "ci": [
+            0.1395348837209302,
+            0.4146341463414634
+          ],
+          "significant": true
+        },
+        "false_alarm": {
+          "delta": 0.2439024390243902,
+          "ci": [
+            0.14634146341463417,
+            0.34146341463414637
+          ],
+          "significant": true
+        },
+        "noise_clean": {
+          "delta": 0.29268292682926833,
+          "ci": [
+            0.18292682926829268,
+            0.4146341463414634
+          ],
+          "significant": true
+        },
+        "verified_catch": {
+          "delta": 0.0853658536585366,
+          "ci": [
+            0.0,
+            0.17073170731707318
+          ],
+          "significant": false
+        },
+        "cost_per_1000": {
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "significant": false
+        },
+        "seconds_per_case": {
+          "delta": -6.097560975609755e-07,
+          "ci": [
+            -3.6585365853658545e-06,
+            2.439024390243902e-06
+          ],
+          "significant": false
+        }
+      }
+    }
+  },
+  "labels": {
+    "lift": [
+      "Lift over guessing",
+      "pct",
+      "weighted detection minus false alarm rate"
+    ],
+    "weighted_detection": [
+      "Weighted detection",
+      "pct",
+      "share of incident damage caught"
+    ],
+    "detect_severe": [
+      "Caught, severity 4-5",
+      "pct",
+      "crashes, data loss, security"
+    ],
+    "detect_other": [
+      "Caught, severity 1-3",
+      "pct",
+      "wrong behaviour, UI"
+    ],
+    "false_alarm": [
+      "False alarm rate",
+      "pct",
+      "clean PRs that got an alarm"
+    ],
+    "noise_clean": [
+      "Comments per clean PR",
+      "num",
+      "time spent on noise"
+    ],
+    "verified_catch": [
+      "Verified catch",
+      "pct",
+      "alarm in a file the fix later touched"
+    ],
+    "cost_per_1000": [
+      "Cost per 1000 PRs",
+      "usd",
+      "API spend"
+    ],
+    "seconds_per_case": [
+      "Seconds per PR",
+      "num",
+      "run time"
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+# review-bench
+
+A demo MVP of a system that scores automated code-review tools on a repository's history:
+would the tool have flagged the changes that later caused incidents, and how often does it
+flag changes that were fine?
+
+The demo runs on the public Django repository. Django has no Jira, Slack or incident
+platform, so incidents are regression fixes whose message says "Regression in <hash>".
+
+## Quick start
+
+```bash
+pip install ruff bandit            # anthropic too, for the LLM reviewer
+git clone --no-checkout https://github.com/django/django.git /tmp/django
+
+python -m bench build --repo /tmp/django
+python -m bench run --tools risk-rules-v1,risk-rules-v2 --baseline risk-rules-v1      # developer
+python -m bench run --tools ruff-linter,bandit-security,risk-rules-v1,risk-rules-v2,flag-everything \
+                    --mode full --baseline risk-rules-v1                               # manager
+python -m bench.export_report      # data files for the decision report page
+```
+
+To include the LLM reviewer, set `ANTHROPIC_API_KEY` (and optionally `REVIEW_BENCH_MODEL`)
+and add `llm-reviewer` to `--tools`. Without a key it is skipped and the run says so.
+
+## How it maps to the design
+
+| Component | File | Notes |
+| --- | --- | --- |
+| Dataset builder | `bench/dataset.py` | Writes `data/cases.jsonl` (what tools see) and `data/labels.jsonl` (hidden truth) as separate files |
+| Sampler | `bench/runner.py` | `fast`: no holdout, all severe incidents, 40 others, as many clean. `full`: everything |
+| Runner + adapters | `bench/runner.py`, `bench/tools.py` | Same input for every tool, common finding format, cache per tool version |
+| Scorer | `bench/scorer.py` | PR-level alarms, weighted detection, false alarms, noise, verified catch, lift, bootstrap intervals, paired delta to baseline |
+| Reporter | `bench/report.py`, `bench/export_report.py` | Quick result for a developer; data for the decision report page |
+
+Key rules the code enforces:
+
+- The runner only reads `cases.jsonl`. Labels never reach a tool.
+- A tool sees the diff, the commit message and the code at that commit, never later commits.
+- Only commits at least 180 days older than the data commit are scored (maturation window).
+- The holdout (about 20% of cases, chosen by hash) is never listed case by case in a quick result.
+- Tool output is cached by a hash of the tool's code and settings, so a changed prompt or rule reruns
+  and an unchanged baseline costs nothing.
+
+## Tools in the demo
+
+| Key | Stands for |
+| --- | --- |
+| `ruff-linter` | a commercial static-analysis product |
+| `bandit-security` | a commercial security-review product |
+| `risk-rules-v1`, `risk-rules-v2` | an engineer's own configuration, before and after a change |
+| `flag-everything` | reference point: alarms on every PR |
+| `llm-reviewer` | a general-purpose LLM with a review prompt |
+
+The risk rules were written before looking at any results.
+
+## Limits
+
+- Severity 1-5 is a proxy from the fix message wording, not an incident platform rating.
+- A clean case is one no later commit names; it may still hold an unreported bug.
+- Verified catch checks only that the alarm points at a file the fix later changed.

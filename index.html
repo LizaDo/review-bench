@@ -1,0 +1,329 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+  .rb { display: flex; flex-direction: column; gap: var(--cds-gap-xl); max-width: 980px; }
+  .rb-head { display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+  .rb-eyebrow { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: .06em; text-transform: uppercase; }
+  .rb h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .rb h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
+  .rb p { margin: 0; max-width: 68ch; line-height: 1.55; }
+  .rb-lead { font-size: var(--cds-font-size-body); }
+  .rb-muted { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .rb-num { font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); }
+  .rb-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-md); min-width: 0; }
+  .rb-chart { position: relative; min-height: 340px; width: 100%; }
+  .rb-chart.rb-short { min-height: 230px; }
+  .rb-chart svg { display: block; width: 100%; overflow: visible; }
+  .rb-chart .axis text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .rb-chart .axis path, .rb-chart .axis line { stroke: var(--cds-chart-axis); }
+  .rb-chart .grid line { stroke: var(--cds-chart-grid); }
+  .rb-chart .grid path { display: none; }
+  .rb-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); font-size: var(--cds-font-size-caption); line-height: 1.5; min-width: 180px; z-index: 2; }
+  .rb-tip b { display: block; margin-bottom: 2px; }
+  .rb-tip span { color: var(--cds-text-secondary); }
+  .rb-fail { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+  .rb-tablewrap { overflow-x: auto; }
+  .rb table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .rb th, .rb td { padding: var(--cds-pad-sm) var(--cds-pad-md); border-bottom: 1px solid var(--color-border-line); text-align: right; white-space: nowrap; vertical-align: top; }
+  .rb th:first-child, .rb td:first-child { text-align: left; white-space: normal; min-width: 170px; }
+  .rb th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); }
+  .rb td small { display: block; color: var(--color-fg-muted); font-size: inherit; }
+  .rb-limits { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--cds-gap-md); }
+  .rb-limits div { border-left: 2px solid var(--color-warn); padding-left: var(--cds-pad-md); display: flex; flex-direction: column; gap: 4px; }
+  .rb-limits b { font-weight: var(--cds-font-weight-medium); }
+  .rb details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+  .rb details ul { margin: var(--cds-gap-sm) 0 0; padding-left: 1.2em; line-height: 1.6; max-width: 68ch; }
+</style>
+
+<div class="rb" data-read lang="en">
+  <header class="rb-head" id="summary">
+    <div class="rb-eyebrow">Code review tool evaluation · demo on Django history</div>
+    <h1>Which review tool should the team adopt?</h1>
+    <p class="rb-lead">
+      <b data-draw="leader-name">—</b> gives the most signal over guessing:
+      <span class="rb-num" data-draw="leader-lift" data-source="leader" data-field="lift" data-row="0">—</span>
+      (95% interval <span class="rb-num" data-draw="leader-lo" data-source="leader" data-field="lift_lo" data-row="0">—</span>
+      to <span class="rb-num" data-draw="leader-hi" data-source="leader" data-field="lift_hi" data-row="0">—</span>).
+      Rules v2 catches more incidents than v1 but also raises more false alarms, and its lift over v1 is
+      <b data-draw="v2-verdict">—</b>.
+      None is ready to block merges on its own: the tool that catches most severe incidents,
+      <b data-draw="catcher-name">—</b>, also alarms on
+      <span class="rb-num" data-draw="catcher-fa" data-source="catcher" data-field="false_alarm" data-row="0">—</span>
+      of clean PRs.
+    </p>
+    <p class="rb-muted">
+      Scored on <span class="rb-num" data-draw="n-severe" data-source="cases" data-field="count" data-where="key=severe">—</span> past changes that later caused a severe regression,
+      <span class="rb-num" data-draw="n-other" data-source="cases" data-field="count" data-where="key=other">—</span> that caused a milder one, and
+      <span class="rb-num" data-draw="n-clean" data-source="cases" data-field="count" data-where="key=clean">—</span> clean changes.
+      <span class="rb-num" data-draw="n-holdout" data-source="cases" data-field="count" data-where="key=holdout">—</span> of them are a holdout that engineers never see case by case.
+    </p>
+  </header>
+
+  <section class="rb-card" id="tradeoff">
+    <h2>Every tool trades caught incidents for false alarms</h2>
+    <p class="rb-muted">A tool on the dashed line is no better than guessing: alarming on a random share of PRs catches that same share of incidents. Higher above the line is better. Whiskers show 95% intervals.</p>
+    <div class="rb-chart" data-draw="tradeoff" data-source="tools"></div>
+  </section>
+
+  <section class="rb-card" id="lift">
+    <h2>Lift over guessing, by tool</h2>
+    <p class="rb-muted">Lift is weighted detection minus false alarm rate, in percentage points. Weighted detection counts a severity 4 incident twice as much as a severity 2 one. An interval that crosses zero means the tool may be no better than guessing.</p>
+    <div class="rb-chart rb-short" data-draw="liftchart" data-source="tools"></div>
+  </section>
+
+  <section class="rb-card" id="table">
+    <h2>All metrics</h2>
+    <div class="rb-tablewrap">
+      <table data-source="tools" data-row-key="tool">
+        <thead>
+          <tr>
+            <th data-field="kind">Tool</th>
+            <th data-field="lift">Lift</th>
+            <th data-field="detection">Weighted detection</th>
+            <th data-field="severe">Caught, severity 4–5</th>
+            <th data-field="other">Caught, severity 1–3</th>
+            <th data-field="false_alarm">False alarm rate</th>
+            <th data-field="noise">Comments per clean PR</th>
+            <th data-field="verified">Verified catch</th>
+            <th data-field="holdout_lift">Lift on holdout</th>
+            <th data-field="cost_per_1000">Cost per 1000 PRs</th>
+          </tr>
+        </thead>
+        <tbody data-draw="rows"></tbody>
+      </table>
+    </div>
+    <p class="rb-muted">Verified catch: the alarm points at a file that the later fix changed. Lift on holdout close to the overall lift means the tool was not tuned to the cases engineers can see.</p>
+  </section>
+
+  <section class="rb-card" id="limits">
+    <h2>What these numbers can't tell you</h2>
+    <div class="rb-limits">
+      <div><b>Severity is a proxy</b><span class="rb-muted">Django has no incident platform. Severity comes from the wording of the fix: crash 4, data loss or security 5, wrong behaviour 3, UI or messages 2.</span></div>
+      <div><b>Clean may hide bugs</b><span class="rb-muted">A change counts as clean if no later fix names it. Some false alarms may be real bugs nobody reported.</span></div>
+      <div><b>Stand-in tools</b><span class="rb-muted">Ruff and Bandit stand in for commercial products. The LLM reviewer is built but was not run: it needs an API key.</span></div>
+      <div><b>One project</b><span class="rb-muted">All cases come from one mature, well-tested framework. A product team's code may rank tools differently.</span></div>
+    </div>
+  </section>
+
+  <details id="method">
+    <summary>How this was measured</summary>
+    <ul>
+      <li>Each case is one merged change. A tool sees its diff, its description and the code at that commit, never later commits.</li>
+      <li>A change is a problem case when a later commit says "Regression in" and names it. The fix and its message are hidden from tools and used only for scoring.</li>
+      <li>Only changes at least 180 days older than the data commit are scored, so late regressions have had time to surface.</li>
+      <li>A tool raises an alarm when it leaves at least one comment of severity 3 or higher.</li>
+      <li>Intervals come from 2000 bootstrap resamples, drawn separately from problem and clean cases.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+  dash.calc('leader', {
+    inputs: ['tools'],
+    title: 'Tool with the highest lift',
+    description: 'Real tools only; the flag-everything reference is left out.',
+    fn: (tools) => {
+      const real = tools.filter((t) => t.tool !== 'flag-everything');
+      return real.length ? [real.reduce((a, b) => (b.lift > a.lift ? b : a))] : [];
+    },
+  });
+  dash.calc('catcher', {
+    inputs: ['tools'],
+    title: 'Tool that catches most severe incidents',
+    description: 'Real tools only; the flag-everything reference is left out.',
+    fn: (tools) => {
+      const real = tools.filter((t) => t.tool !== 'flag-everything');
+      return real.length ? [real.reduce((a, b) => (b.severe > a.severe ? b : a))] : [];
+    },
+  });
+</script>
+
+<script>
+  window.rb = {
+    names: {
+      'risk-rules-v1': 'Rules v1', 'risk-rules-v2': 'Rules v2', 'ruff-linter': 'Ruff',
+      'bandit-security': 'Bandit', 'flag-everything': 'Flag everything',
+    },
+    pct: d3.format('.0%'),
+    pp: (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(Math.round(v * 100)) + ' pp',
+    color: (tools, id) => {
+      const order = tools.map((t) => t.tool);
+      return id === 'flag-everything' ? 'var(--cds-chart-muted)' : dash.colors[order.indexOf(id) % dash.colors.length];
+    },
+    text: (el, value) => { el.textContent = value; },
+    one: (id, field, fmt, el) => {
+      const d = dash.data(id);
+      el.classList.toggle('dash-skeleton', d.status === 'loading');
+      if (d.status !== 'ok' || !d.data.length || d.data[0][field] == null) { el.textContent = '—'; return; }
+      el.textContent = fmt(d.data[0][field]);
+    },
+    count: (key, el) => {
+      const d = dash.data('cases');
+      el.classList.toggle('dash-skeleton', d.status === 'loading');
+      const row = d.status === 'ok' ? d.data.find((r) => r.key === key) : null;
+      el.textContent = row ? d3.format(',')(row.count) : '—';
+    },
+  };
+</script>
+
+<script>
+  dash.draw('leader-name', (el) => rb.one('leader', 'tool', (v) => rb.names[v] || v, el));
+  dash.draw('leader-lift', (el) => rb.one('leader', 'lift', rb.pp, el));
+  dash.draw('leader-lo', (el) => rb.one('leader', 'lift_lo', rb.pp, el));
+  dash.draw('leader-hi', (el) => rb.one('leader', 'lift_hi', rb.pp, el));
+  dash.draw('catcher-name', (el) => rb.one('catcher', 'tool', (v) => rb.names[v] || v, el));
+  dash.draw('catcher-fa', (el) => rb.one('catcher', 'false_alarm', rb.pct, el));
+  dash.draw('n-severe', (el) => rb.count('severe', el));
+  dash.draw('n-other', (el) => rb.count('other', el));
+  dash.draw('n-clean', (el) => rb.count('clean', el));
+  dash.draw('n-holdout', (el) => rb.count('holdout', el));
+  dash.draw('v2-verdict', (el) => {
+    const d = dash.data('tools');
+    el.classList.toggle('dash-skeleton', d.status === 'loading');
+    const v2 = d.status === 'ok' ? d.data.find((t) => t.tool === 'risk-rules-v2') : null;
+    if (!v2 || v2.lift_vs_v1_lo == null) { el.textContent = '—'; return; }
+    el.textContent = v2.lift_vs_v1_lo > 0 ? 'significantly higher'
+      : v2.lift_vs_v1_hi < 0 ? 'significantly lower' : 'within noise';
+  });
+</script>
+
+<script>
+  dash.draw('tradeoff', (el) => {
+    const d = dash.data('tools');
+    el.classList.toggle('dash-skeleton', d.status === 'loading');
+    if (d.status !== 'ok') {
+      el.replaceChildren();
+      if (d.status === 'error') { const p = document.createElement('p'); p.className = 'rb-fail'; p.textContent = 'The tool results did not load.'; el.append(p); }
+      return;
+    }
+    const tools = d.data;
+    const W = el.clientWidth || 640, H = 340;
+    const m = { top: 12, right: W < 520 ? 16 : 120, bottom: 44, left: 52 };
+    const x = d3.scaleLinear().domain([0, 1]).range([m.left, W - m.right]);
+    const y = d3.scaleLinear().domain([0, 1]).range([H - m.bottom, m.top]);
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+      .attr('role', 'img').attr('aria-label', 'Scatter of weighted detection against false alarm rate for each tool, with the guessing line');
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(0,${H - m.bottom})`)
+      .call(d3.axisBottom(x).ticks(5).tickSize(-(H - m.top - m.bottom)).tickFormat(''));
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.left},0)`)
+      .call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.left - m.right)).tickFormat(''));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.bottom})`)
+      .call(d3.axisBottom(x).ticks(5).tickFormat(d3.format('.0%')));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.left},0)`)
+      .call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('.0%')));
+    svg.append('text').attr('x', (m.left + W - m.right) / 2).attr('y', H - 6).attr('text-anchor', 'middle')
+      .style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)')
+      .text('False alarm rate (clean PRs flagged)');
+    svg.append('text').attr('transform', `translate(14,${(m.top + H - m.bottom) / 2}) rotate(-90)`).attr('text-anchor', 'middle')
+      .style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)')
+      .text('Weighted detection');
+    svg.append('line').attr('x1', x(0)).attr('y1', y(0)).attr('x2', x(1)).attr('y2', y(1))
+      .style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '5 4').attr('stroke-width', 1.25);
+    svg.append('text').attr('x', x(0.55)).attr('y', y(0.55) + 16).attr('transform', `rotate(${-Math.atan2(y(0) - y(1), x(1) - x(0)) * 180 / Math.PI},${x(0.55)},${y(0.55) + 16})`)
+      .attr('text-anchor', 'middle').style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)')
+      .text('guessing');
+    const g = svg.append('g').selectAll('g').data(tools).join('g');
+    g.append('line').attr('x1', (t) => x(t.false_alarm_lo)).attr('x2', (t) => x(t.false_alarm_hi))
+      .attr('y1', (t) => y(t.detection)).attr('y2', (t) => y(t.detection))
+      .style('stroke', (t) => rb.color(tools, t.tool)).attr('stroke-width', 2).attr('stroke-linecap', 'round');
+    g.append('line').attr('y1', (t) => y(t.detection_lo)).attr('y2', (t) => y(t.detection_hi))
+      .attr('x1', (t) => x(t.false_alarm)).attr('x2', (t) => x(t.false_alarm))
+      .style('stroke', (t) => rb.color(tools, t.tool)).attr('stroke-width', 2).attr('stroke-linecap', 'round');
+    g.append('circle').attr('cx', (t) => x(t.false_alarm)).attr('cy', (t) => y(t.detection)).attr('r', 5.5)
+      .style('fill', (t) => rb.color(tools, t.tool)).style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+    g.append('text').attr('x', (t) => x(t.false_alarm) + (t.false_alarm > 0.85 ? -10 : 10))
+      .attr('y', (t) => y(t.detection) + (t.tool === 'bandit-security' ? 14 : -8))
+      .attr('text-anchor', (t) => (t.false_alarm > 0.85 ? 'end' : 'start'))
+      .style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)')
+      .style('font-family', 'var(--font-anthropic-sans)').text((t) => rb.names[t.tool] || t.tool);
+    const tip = document.createElement('div');
+    tip.className = 'rb-tip'; tip.hidden = true; el.append(tip);
+    const show = (ev, t) => {
+      tip.replaceChildren();
+      const b = document.createElement('b'); b.textContent = rb.names[t.tool] || t.tool; tip.append(b);
+      [['Weighted detection', `${rb.pct(t.detection)} (${rb.pct(t.detection_lo)}–${rb.pct(t.detection_hi)})`],
+       ['False alarm rate', `${rb.pct(t.false_alarm)} (${rb.pct(t.false_alarm_lo)}–${rb.pct(t.false_alarm_hi)})`],
+       ['Lift', rb.pp(t.lift)]].forEach(([k, v]) => {
+        const row = document.createElement('div');
+        const s = document.createElement('span'); s.textContent = k + ': ';
+        row.append(s, document.createTextNode(v)); tip.append(row);
+      });
+      tip.hidden = false;
+      const [px, py] = d3.pointer(ev, el);
+      const tw = tip.offsetWidth;
+      tip.style.left = Math.min(Math.max(0, px + 12), el.clientWidth - tw) + 'px';
+      tip.style.top = Math.max(0, py - 70) + 'px';
+    };
+    g.append('circle').attr('cx', (t) => x(t.false_alarm)).attr('cy', (t) => y(t.detection)).attr('r', 18)
+      .style('fill', 'transparent').style('cursor', 'pointer')
+      .on('pointerenter pointermove', show).on('pointerleave', () => { tip.hidden = true; });
+  });
+</script>
+
+<script>
+  dash.draw('liftchart', (el) => {
+    const d = dash.data('tools');
+    el.classList.toggle('dash-skeleton', d.status === 'loading');
+    if (d.status !== 'ok') {
+      el.replaceChildren();
+      if (d.status === 'error') { const p = document.createElement('p'); p.className = 'rb-fail'; p.textContent = 'The tool results did not load.'; el.append(p); }
+      return;
+    }
+    const tools = d.data;
+    const rows = [...tools].sort((a, b) => b.lift - a.lift);
+    const W = el.clientWidth || 640, rowH = 38, m = { top: 8, right: 64, bottom: 30, left: 118 };
+    const H = m.top + m.bottom + rowH * rows.length;
+    const lo = Math.min(-0.05, d3.min(rows, (r) => r.lift_lo)), hi = Math.max(0.35, d3.max(rows, (r) => r.lift_hi));
+    const x = d3.scaleLinear().domain([lo, hi]).nice().range([m.left, W - m.right]);
+    const y = d3.scaleBand().domain(rows.map((r) => r.tool)).range([m.top, H - m.bottom]);
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+      .attr('role', 'img').attr('aria-label', 'Lift over guessing for each tool with 95% intervals');
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(0,${H - m.bottom})`)
+      .call(d3.axisBottom(x).ticks(W < 480 ? 4 : 6).tickSize(-(H - m.top - m.bottom)).tickFormat(''));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.bottom})`)
+      .call(d3.axisBottom(x).ticks(W < 480 ? 4 : 6).tickFormat((v) => rb.pp(v)));
+    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.top).attr('y2', H - m.bottom)
+      .style('stroke', 'var(--cds-chart-reference)').attr('stroke-width', 1.25);
+    const g = svg.append('g').selectAll('g').data(rows).join('g')
+      .attr('transform', (r) => `translate(0,${y(r.tool) + y.bandwidth() / 2})`);
+    g.append('text').attr('x', m.left - 12).attr('dy', '0.35em').attr('text-anchor', 'end')
+      .style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)')
+      .style('font-family', 'var(--font-anthropic-sans)').text((r) => rb.names[r.tool] || r.tool);
+    g.append('line').attr('x1', (r) => x(r.lift_lo)).attr('x2', (r) => x(r.lift_hi))
+      .style('stroke', (r) => rb.color(tools, r.tool)).attr('stroke-width', 2).attr('stroke-linecap', 'round');
+    g.append('circle').attr('cx', (r) => x(r.lift)).attr('r', 5.5)
+      .style('fill', (r) => rb.color(tools, r.tool)).style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+    g.append('text').attr('x', (r) => x(r.lift_hi) + 8).attr('dy', '0.35em')
+      .style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)')
+      .style('font-variant-numeric', 'tabular-nums').text((r) => rb.pp(r.lift));
+  });
+</script>
+
+<script>
+  dash.draw('rows', (tbody) => {
+    const d = dash.data('tools');
+    tbody.replaceChildren();
+    if (d.status !== 'ok') {
+      if (d.status === 'error') {
+        const tr = tbody.insertRow(); const td = tr.insertCell(); td.colSpan = 10;
+        td.className = 'rb-fail'; td.textContent = 'The tool results did not load.';
+      }
+      return;
+    }
+    const rows = [...d.data].sort((a, b) => b.lift - a.lift);
+    const usd = d3.format('$,.2f');
+    rows.forEach((r) => {
+      const tr = tbody.insertRow();
+      const name = tr.insertCell();
+      const strong = document.createElement('span'); strong.textContent = rb.names[r.tool] || r.tool;
+      const small = document.createElement('small'); small.textContent = r.kind;
+      name.append(strong, small);
+      [rb.pp(r.lift), rb.pct(r.detection), rb.pct(r.severe), rb.pct(r.other), rb.pct(r.false_alarm),
+       d3.format('.2f')(r.noise), rb.pct(r.verified), r.holdout_lift == null ? '—' : rb.pp(r.holdout_lift),
+       usd(r.cost_per_1000)].forEach((v) => { tr.insertCell().textContent = v; });
+      tr.dataset.key = r.tool;
+    });
+  });
+</script>
