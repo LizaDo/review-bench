@@ -1,0 +1,12 @@
+# One prompt with chosen model and effort combinations.
+reviewer: {id: review-prompt, kind: prompt, prompt_file: ../prompts/review-v1.txt}
+commit: 7711cceea646
+months: 64
+mode: fast
+combinations:
+  - {model: claude-haiku-5-5, effort: low}
+  - {model: claude-haiku-5-5, effort: high}
+  - {model: gpt-6-luna, effort: low}
+baseline: "rules:risk-rules-v1"
+budget_usd: 5
+simulate: true                   # nothing is sent and nothing is paid; findings are random. Remove for a real run.

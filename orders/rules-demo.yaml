@@ -1,0 +1,6 @@
+# Real run, no cost, no outside service: new rules against old ones on the public Django history.
+reviewer: {id: risk-rules-v2, kind: rules, builtin: risk-rules-v2}
+commit: 7711cceea646
+months: 64                       # the demo needs a long period; the default is 12
+mode: full
+baseline: "rules:risk-rules-v1"

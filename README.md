@@ -4,6 +4,30 @@
 
 It compares any kind of reviewer through one adapter interface: commercial products via API, an LLM with a prompt, or an engineer's own rules.
 
+## Version 3: one new reviewer, stored results, a web page
+
+`reviewbench/` is the current version. You give it one new reviewer and the run rules; it prices the run, waits for approval, runs, scores against hidden labels, stores the result, offers stored configurations to compare with, and stores the report.
+
+```bash
+pip install -r requirements.txt
+git clone --no-checkout https://github.com/django/django.git /tmp/django
+python -m reviewbench serve          # http://127.0.0.1:8765
+```
+
+The same steps work from the command line; see [RUNNING.md](RUNNING.md). The design is in [docs/design-v3.md](docs/design-v3.md), the diagrams in [docs/diagrams/c4-v3.md](docs/diagrams/c4-v3.md) and [docs/diagrams/sequence-v3.md](docs/diagrams/sequence-v3.md).
+
+| Path | Contents |
+| --- | --- |
+| `reviewbench/` | One module per bounded context, the application service, the command line and the web page |
+| `catalog/` | Models with effort levels and prices (checked 2026-12-16), and the assumptions of the cost model |
+| `orders/`, `prompts/` | Example orders and the example prompt |
+| `db/schema.sql` | The same tables for PostgreSQL, with separate roles for hidden labels |
+| `tests/` | The scenario, execution and the label boundary |
+
+**Never run live:** the model and product adapters. Simulated runs show the flow and the cost, not quality: their findings are random.
+
+Everything below describes version 1 (`bench/`), which stays as it was. Its page data holds the labels, so do not show it to someone whose tool is being tested.
+
 ## Key result
 
 A demo run on the public Django history (387 commits over 64 months; 58 later caused a severe regression, 97 a milder one, 232 were clean):

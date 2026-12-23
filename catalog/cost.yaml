@@ -1,0 +1,25 @@
+# Working assumptions of the cost model (docs/design-v3.md, "Price").
+# Replace them with measured values after a first run of about 20 cases per model.
+
+prompt_tokens: 600            # instructions sent with every case, on top of the case itself
+context_tokens: 1600          # code around the change, when the prompt asks for {context}
+
+output_tokens:                # per case, reasoning included (providers bill reasoning as output)
+  none: 400
+  minimal: 450
+  low: 600
+  medium: 1500
+  high: 4000
+  xhigh: 8000
+  max: 16000
+
+seconds_per_call:
+  none: 6
+  minimal: 8
+  low: 10
+  medium: 25
+  high: 60
+  xhigh: 120
+  max: 240
+
+parallel_calls: 20            # the worker makes this many calls at once; depends on the account's rate limits

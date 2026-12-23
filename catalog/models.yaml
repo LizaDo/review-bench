@@ -1,0 +1,153 @@
+# Model catalogue.
+#
+# Data, not code: a new model or a price change is a new entry or a new price row, never a code change.
+# The planner reads this file; every trial stores the price row it was planned with.
+#
+# Prices: USD per million tokens, list price, as of the date in `checked`.
+# `batch` is the provider's batch discount (0.5 = half price). It is kept for later: version 3 prices
+# and makes real-time calls only, because batch submission is not built.
+# `effort`: the values the provider accepts for its reasoning setting, and the default.
+#   Anthropic: output_config.effort   OpenAI: reasoning.effort   Google: thinking_level
+# Not every model accepts every level; the planner leaves out combinations the model does not accept.
+# `verified: false` = levels or default not confirmed on the provider's model page; check before the first run.
+
+checked: 2026-12-16
+
+providers:
+  anthropic:
+    adapter: anthropic
+    base_url: https://api.anthropic.com/v1
+    key_env: ANTHROPIC_API_KEY
+    batch_api: true
+    effort_param: output_config.effort
+    effort_levels: [low, medium, high, xhigh, max]
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    effort_source: https://platform.claude.com/docs/en/build-with-claude/effort
+  openai:
+    adapter: openai_responses
+    base_url: https://api.openai.com/v1
+    key_env: OPENAI_API_KEY
+    batch_api: true
+    effort_param: reasoning.effort
+    effort_levels: [none, minimal, low, medium, high, xhigh, max]
+    source: https://developers.openai.com/api/docs/pricing
+    effort_source: https://developers.openai.com/api/docs/guides/reasoning
+  google:
+    adapter: gemini
+    base_url: https://generativelanguage.googleapis.com/v1beta
+    key_env: GEMINI_API_KEY
+    batch_api: true
+    effort_param: thinking_level
+    effort_levels: [minimal, low, medium, high]
+    source: https://benchlm.ai/google/api-pricing
+    effort_source: https://ai.google.dev/gemini-api/docs/generate-content/thinking
+  open_weight:
+    adapter: openai_chat          # most hosts expose an OpenAI-compatible chat API
+    batch_api: false
+    effort_param: provider-specific
+    source: https://baudwell.com/blog/best-open-weight-coding-models
+
+models:
+  # Anthropic
+  - id: claude-fable-5-2
+    provider: anthropic
+    tier: frontier
+    price: {input: 8.00, cached_input: 0.20, output: 40.00, batch: 0.5}
+    effort: {levels: [low, medium, high, xhigh, max], default: high}
+  - id: claude-opus-5-5
+    provider: anthropic
+    tier: frontier
+    price: {input: 4.00, cached_input: 0.20, output: 20.00, batch: 0.5}
+    effort: {levels: [low, medium, high, xhigh, max], default: medium}
+  - id: claude-sonnet-5-5
+    provider: anthropic
+    tier: mid
+    price: {input: 2.00, cached_input: 0.10, output: 10.00, batch: 0.5}
+    effort: {levels: [low, medium, high, xhigh, max], default: high}
+  - id: claude-haiku-5-5
+    provider: anthropic
+    tier: small
+    price: {input: 0.10, cached_input: 0.01, output: 0.50, batch: 0.5}
+    note: prompts over 100,000 tokens cost $0.50 / $2.50
+    effort: {levels: [low, medium, high, xhigh, max], default: medium}
+
+  # OpenAI
+  - id: gpt-6.3-astra
+    provider: openai
+    tier: frontier
+    price: {input: 8.00, cached_input: 0.40, output: 40.00, batch: 0.5}
+    effort: {levels: [low, medium, high, xhigh, max], default: medium, verified: false}
+  - id: gpt-6.2-sol
+    provider: openai
+    tier: mid
+    price: {input: 2.00, cached_input: 0.10, output: 10.00, batch: 0.5}
+    effort: {levels: [minimal, low, medium, high, xhigh], default: medium, verified: false}
+  - id: gpt-6.1-terra
+    provider: openai
+    tier: mid
+    price: {input: 1.00, cached_input: 0.05, output: 5.00, batch: 0.5}
+    effort: {levels: [low, medium, high], default: medium, verified: false}
+  - id: gpt-6-luna
+    provider: openai
+    tier: small
+    price: {input: 0.10, cached_input: 0.01, output: 0.50, batch: 0.5}
+    effort: {levels: [none, minimal, low, medium, high], default: medium, verified: false}
+
+  # Google
+  - id: gemini-4-carbon
+    provider: google
+    tier: frontier
+    price: {input: 4.00, cached_input: 0.20, output: 20.00, batch: 0.5}
+    note: rose from $2 / $10 on 2026-12-01
+    effort: {levels: [low, medium, high], default: medium, verified: false}
+  - id: gemini-4-hydrogen
+    provider: google
+    tier: mid
+    price: {input: 1.50, cached_input: 0.075, output: 7.50, batch: 0.5}
+    effort: {levels: [low, medium, high], default: medium, verified: false}
+  - id: gemini-3.8-flash
+    provider: google
+    tier: small
+    price: {input: 0.75, cached_input: 0.075, output: 3.75, batch: 0.5}
+    note: introductory price; $1.50 / $7.50 from 2027-01-01
+    price_from_2027_01_01: {input: 1.50, cached_input: 0.15, output: 7.50, batch: 0.5}
+    effort: {levels: [low, medium, high], default: medium}
+  - id: gemini-3.1-flash-lite
+    provider: google
+    tier: small
+    price: {input: 0.25, cached_input: 0.025, output: 1.50, batch: 0.5}
+    note: shuts down 2027-05-07
+    retired_on: "2027-05-07"
+    effort: {levels: [minimal, low, medium, high], default: minimal}
+
+  # Open-weight (hosted API prices; self-hosting changes the cost model)
+  - id: kimi-k3.1-pro
+    provider: open_weight
+    base_url: https://api.moonshot.ai/v1
+    key_env: MOONSHOT_API_KEY
+    host: Moonshot API
+    tier: mid
+    price: {input: 2.00, output: 10.00}
+    effort: {levels: [low, medium, high], default: medium, verified: false}
+  - id: glm-5.3
+    provider: open_weight
+    base_url: https://api.z.ai/api/paas/v4
+    key_env: ZAI_API_KEY
+    host: Z.ai API
+    tier: mid
+    price: {input: 1.40, output: 4.40}
+  - id: deepseek-v4.1-flash
+    provider: open_weight
+    base_url: https://api.deepseek.com/v1
+    key_env: DEEPSEEK_API_KEY
+    host: DeepSeek API
+    tier: small
+    price: {input: 0.30, cached_input: 0.006, output: 1.20}
+    note: half price off-peak
+  - id: qwen4-35b-a3b
+    provider: open_weight
+    base_url: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
+    key_env: DASHSCOPE_API_KEY
+    host: Alibaba API
+    tier: small
+    price: {input: 0.06, output: 0.36}

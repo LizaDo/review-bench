@@ -1,0 +1,9 @@
+# One prompt with every model and effort level in the catalogue. The plan shows the price and cheaper
+# variants; nothing runs until it is approved.
+reviewer: {id: review-prompt, kind: prompt, prompt_file: ../prompts/review-v1.txt}
+commit: 7711cceea646
+months: 64
+mode: fast
+combinations: all
+baseline: "rules:risk-rules-v1"
+simulate: true                   # remove for a real run
